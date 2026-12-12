@@ -134,8 +134,39 @@ Open `http://localhost:3000/login.html` in your browser.
 
 ---
 
-## Screenshots
-*(Add screenshots of the Published Library, Student Dashboard, Faculty Dashboard, and Admin Dashboard here.)*
+## Project Screenshots
+
+### Login Page
+![Login Page](screenshots/login.png)
+*Secure login page with role-based redirection for Students, Faculty, and Administrators.*
+
+### Published Educational Resources Library
+![Published Library](screenshots/published-library.png)
+*Public library where students can search and download faculty-approved educational resources.*
+
+### Student Dashboard
+![Student Dashboard](screenshots/student-dashboard.png)
+*Students can view their uploaded resources, track review status, read faculty feedback, and upload revised versions.*
+
+### Resource Upload
+![Resource Upload](screenshots/resource-upload.png)
+*Form for students to upload PDF, DOC, or DOCX study materials with title, subject, and keywords.*
+
+### Faculty Dashboard
+![Faculty Dashboard](screenshots/faculty-dashboard.png)
+*Faculty members can filter submissions by status, search resources, preview/download files, and publish approved content.*
+
+### Faculty Review Modal
+![Faculty Review](screenshots/faculty-review.png)
+*Faculty can approve, reject, or request changes with feedback comments.*
+
+### Resource Version History
+![Version History](screenshots/version-history.png)
+*Complete version history tracking every revision uploaded by the author.*
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/admin-dashboard.png)
+*Administrators can view live MongoDB statistics, manage student and faculty accounts, monitor resources, and track system activities.*
 
 ## Future Enhancements
 - Email notifications for review decisions.
