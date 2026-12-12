@@ -1,5 +1,9 @@
-const API_BASE = 'http://localhost:5000/api';
-const FILE_BASE = 'http://localhost:5000/';
+const IS_LOCAL =
+  window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+const PROD_BACKEND = 'https://open-edu-review-backend.onrender.com';
+
+const API_BASE = IS_LOCAL ? 'http://localhost:5000/api' : `${PROD_BACKEND}/api`;
+const FILE_BASE = IS_LOCAL ? 'http://localhost:5000/' : `${PROD_BACKEND}/`;
 
 function getToken() {
   return localStorage.getItem('token');
