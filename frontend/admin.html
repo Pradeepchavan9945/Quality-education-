@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - OpenEdu Review</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="brand">OpenEdu Review • Admin</a>
+    <div>
+      <a href="index.html">Published Library</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </div>
+  </nav>
+
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <button class="sidebar-btn active" onclick="showSection('overview', this)">Dashboard Overview</button>
+      <button class="sidebar-btn" onclick="showSection('students', this)">Student Management</button>
+      <button class="sidebar-btn" onclick="showSection('faculty', this)">Faculty Management</button>
+      <button class="sidebar-btn" onclick="showSection('resources', this)">Resource Management</button>
+      <button class="sidebar-btn" onclick="showSection('activities', this)">Activity Overview</button>
+      <button class="sidebar-btn" onclick="showSection('profile', this)">Profile</button>
+      <button class="sidebar-btn" onclick="logout()" style="margin-top: auto; color: #fca5a5;">Logout</button>
+    </aside>
+
+    <main class="admin-main">
+      <div id="adminAlert"></div>
+
+      <!-- A. Overview -->
+      <section id="sec-overview" class="admin-section">
+        <h2>Dashboard Overview</h2>
+        <div id="statsGrid" class="stats-grid">
+          <div class="empty-state">Loading statistics...</div>
+        </div>
+      </section>
+
+      <!-- B. Student Management -->
+      <section id="sec-students" class="admin-section" style="display: none;">
+        <div class="card">
+          <h2>Student Management</h2>
+          <div class="toolbar">
+            <input type="text" id="studentSearch" placeholder="Search students by name or email..." />
+            <button class="btn btn-primary" onclick="loadStudents()">Search</button>
+          </div>
+          <div id="studentsTable"></div>
+        </div>
+      </section>
+
+      <!-- C. Faculty Management -->
+      <section id="sec-faculty" class="admin-section" style="display: none;">
+        <div class="card">
+          <h2>Add New Faculty Account</h2>
+          <form id="addFacultyForm" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; align-items: end;">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="facName">Name</label>
+              <input type="text" id="facName" required placeholder="Dr. Jane" />
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="facEmail">Email</label>
+              <input type="email" id="facEmail" required placeholder="jane@faculty.edu" />
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="facPassword">Password</label>
+              <input type="password" id="facPassword" required minlength="6" placeholder="Min 6 chars" />
+            </div>
+            <button type="submit" class="btn btn-success">Add Faculty</button>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Registered Faculty</h2>
+          <div class="toolbar">
+            <input type="text" id="facultySearch" placeholder="Search faculty by name or email..." />
+            <button class="btn btn-primary" onclick="loadFaculty()">Search</button>
+          </div>
+          <div id="facultyTable"></div>
+        </div>
+      </section>
+
+      <!-- D. Resource Management -->
+      <section id="sec-resources" class="admin-section" style="display: none;">
+        <div class="card">
+          <h2>Resource Monitoring</h2>
+          <div class="filter-tabs" id="adminResFilters">
+            <button class="filter-tab active" data-status="all">All</button>
+            <button class="filter-tab" data-status="pending">Pending</button>
+            <button class="filter-tab" data-status="approved">Approved</button>
+            <button class="filter-tab" data-status="changes_requested">Changes Requested</button>
+            <button class="filter-tab" data-status="rejected">Rejected</button>
+          </div>
+          <div class="toolbar">
+            <input type="text" id="adminResSearch" placeholder="Search by title or subject..." />
+            <button class="btn btn-primary" onclick="loadAdminResources()">Search</button>
+          </div>
+          <div id="adminResourcesTable"></div>
+        </div>
+      </section>
+
+      <!-- E. Activity Overview -->
+      <section id="sec-activities" class="admin-section" style="display: none;">
+        <div class="card">
+          <h2>Recent System Activities</h2>
+          <div id="activitiesList"></div>
+        </div>
+      </section>
+
+      <!-- F. Profile -->
+      <section id="sec-profile" class="admin-section" style="display: none;">
+        <div class="card">
+          <h2>Admin Profile</h2>
+          <p><strong>Name:</strong> <span id="profName"></span></p>
+          <p><strong>Email:</strong> <span id="profEmail"></span></p>
+          <p><strong>Role:</strong> <span class="badge badge-published">ADMIN</span></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal for Version History -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h3 id="modalTitle">Version History</h3>
+        <button class="btn btn-secondary btn-sm" onclick="closeModal()">Close</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

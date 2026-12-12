@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Published Library - Open Educational Content Review</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="brand">OpenEdu Review</a>
+    <div id="navLinks">
+      <a href="index.html">Library</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h1>Published Educational Resources</h1>
+      <p class="meta">Browse approved and published notes, guides, and study materials.</p>
+      <div class="toolbar" style="margin-top: 1rem;">
+        <input type="text" id="searchInput" placeholder="Search by title, subject, or keywords..." />
+        <button class="btn btn-primary" onclick="loadPublished()">Search</button>
+      </div>
+    </div>
+
+    <div id="publishedList" class="resource-grid">
+      <div class="empty-state">Loading published resources...</div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>

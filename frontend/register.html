@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register - Open Educational Content Review</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="brand">OpenEdu Review</a>
+    <div>
+      <a href="index.html">Library</a>
+      <a href="login.html">Login</a>
+    </div>
+  </nav>
+
+  <div class="container" style="max-width: 460px;">
+    <div class="card">
+      <h2>Create Account</h2>
+      <div id="alertBox"></div>
+      <form id="registerForm">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" required placeholder="Alice Student" />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" required placeholder="alice@student.edu" />
+        </div>
+        <div class="form-group">
+          <label for="password">Password (min 6 chars)</label>
+          <input type="password" id="password" required minlength="6" placeholder="Create password" />
+        </div>
+        <div class="form-group">
+          <label for="role">Role</label>
+          <select id="role">
+            <option value="student">Student</option>
+            <option value="faculty">Faculty</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Register</button>
+      </form>
+      <p style="margin-top: 1rem; font-size: 0.9rem;">
+        Already have an account? <a href="login.html">Login here</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

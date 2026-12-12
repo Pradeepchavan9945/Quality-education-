@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Open Educational Content Review</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="brand">OpenEdu Review</a>
+    <div>
+      <a href="index.html">Published Library</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h1 id="welcomeTitle">Dashboard</h1>
+      <p id="userRoleInfo" class="meta"></p>
+    </div>
+
+    <div id="globalAlert"></div>
+
+    <!-- Student Upload Section -->
+    <div id="studentUploadSection" class="card" style="display: none;">
+      <h2>Upload New Educational Resource</h2>
+      <form id="uploadForm">
+        <div class="form-group">
+          <label for="resTitle">Title *</label>
+          <input type="text" id="resTitle" required placeholder="e.g., Operating Systems Unit 1" />
+        </div>
+        <div class="form-group">
+          <label for="resSubject">Subject *</label>
+          <input type="text" id="resSubject" required placeholder="e.g., Operating Systems" />
+        </div>
+        <div class="form-group">
+          <label for="resDesc">Description</label>
+          <textarea id="resDesc" rows="2" placeholder="Brief summary of the resource"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="resKeywords">Keywords (comma-separated)</label>
+          <input type="text" id="resKeywords" placeholder="os, scheduling, notes" />
+        </div>
+        <div class="form-group">
+          <label for="resFile">File (PDF, DOC, DOCX - max 10 MB) *</label>
+          <input type="file" id="resFile" accept=".pdf,.doc,.docx" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Upload Resource</button>
+      </form>
+    </div>
+
+    <!-- Faculty Filter & Search Section -->
+    <div id="facultyControls" class="card" style="display: none;">
+      <h2>Submitted Resources</h2>
+      <div class="filter-tabs" id="filterTabs">
+        <button class="filter-tab active" data-status="all">All</button>
+        <button class="filter-tab" data-status="pending">Pending</button>
+        <button class="filter-tab" data-status="approved">Approved</button>
+        <button class="filter-tab" data-status="changes_requested">Changes Requested</button>
+        <button class="filter-tab" data-status="rejected">Rejected</button>
+      </div>
+      <div class="toolbar">
+        <input type="text" id="facultySearch" placeholder="Search by title, subject, or keywords..." />
+        <button class="btn btn-primary" onclick="loadFacultyResources()">Search</button>
+      </div>
+    </div>
+
+    <!-- Resources List -->
+    <div id="resourcesContainer" class="resource-grid">
+      <div class="empty-state">Loading resources...</div>
+    </div>
+  </div>
+
+  <!-- Modal for Version History / Feedback / Revised Upload -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h3 id="modalTitle">Details</h3>
+        <button class="btn btn-secondary btn-sm" onclick="closeModal()">Close</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

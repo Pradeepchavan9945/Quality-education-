@@ -1,0 +1,14 @@
+// Check if the logged-in user's role is in the list of allowed roles
+const allowRoles = (...roles) => {
+  return (req, res, next) => {
+    if (!req.user || !roles.includes(req.user.role)) {
+      return res.status(403).json({
+        success: false,
+        message: 'Access denied: insufficient permissions',
+      });
+    }
+    next();
+  };
+};
+
+module.exports = { allowRoles };
