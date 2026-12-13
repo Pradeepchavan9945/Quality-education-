@@ -17,8 +17,10 @@ app.use(
     origin: process.env.FRONTEND_URL || '*',
   })
 );
-// Ensure uploads directory exists
-const uploadsDir = path.join(__dirname, 'uploads');
+// Ensure uploads directory exists (/tmp/uploads on Vercel, local uploads/ otherwise)
+const uploadsDir = process.env.VERCEL
+  ? path.join('/tmp', 'uploads')
+  : path.join(__dirname, 'uploads');
 if (!fs.existsSync(uploadsDir)) {
   fs.mkdirSync(uploadsDir, { recursive: true });
 }

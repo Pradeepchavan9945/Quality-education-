@@ -4,7 +4,10 @@ const path = require('path');
 // Configure where and how files are saved
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
-    cb(null, path.join(__dirname, '../uploads'));
+    const dir = process.env.VERCEL
+      ? path.join('/tmp', 'uploads')
+      : path.join(__dirname, '../uploads');
+    cb(null, dir);
   },
   filename: (req, file, cb) => {
     // Generate a unique filename and keep only the safe lowercase extension
