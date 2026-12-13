@@ -44,9 +44,14 @@ app.get('/api/health', (req, res) => {
 
 const PORT = process.env.PORT || 5000;
 
-// Connect to MongoDB, then start the server
-connectDB().then(() => {
+// Connect to MongoDB
+connectDB();
+
+// Start server only when running locally (not on Vercel serverless)
+if (!process.env.VERCEL) {
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`Server is running on port ${PORT}`);
   });
-});
+}
+
+module.exports = app;
