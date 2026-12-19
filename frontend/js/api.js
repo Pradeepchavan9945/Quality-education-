@@ -1,8 +1,5 @@
-const IS_LOCAL =
-  window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-
-const API_BASE = IS_LOCAL ? 'http://localhost:5000/api' : '/api';
-const FILE_BASE = IS_LOCAL ? 'http://localhost:5000/' : '/';
+const API_BASE = '/api';
+const FILE_BASE = '/';
 
 function getToken() {
   return localStorage.getItem('token');

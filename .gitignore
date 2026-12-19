@@ -5,6 +5,7 @@ backend/node_modules/
 # Environment variables
 .env
 backend/.env
+/env
 
 # Uploaded files
 backend/uploads/*

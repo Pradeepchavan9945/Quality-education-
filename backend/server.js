@@ -5,8 +5,8 @@ const path = require('path');
 const fs = require('fs');
 const connectDB = require('./config/db');
 
-// Load environment variables from .env file
-dotenv.config();
+// Load environment variables from backend/.env (does not override host env vars)
+dotenv.config({ path: path.join(__dirname, '.env') });
 
 const app = express();
 
@@ -41,6 +41,47 @@ app.get('/api/health', (req, res) => {
   res.status(200).json({
     success: true,
     message: 'Open Educational Content Review Workflow Backend is running!',
+  });
+});
+
+// Unknown API routes handler
+app.use('/api', (req, res) => {
+  res.status(404).json({
+    success: false,
+    message: 'API endpoint not found',
+  });
+});
+
+// Serve frontend static files
+const frontendPath = path.join(__dirname, '../frontend');
+
+app.use(express.static(frontendPath));
+
+app.get('/', (req, res) => {
+  res.sendFile(path.join(frontendPath, 'index.html'));
+});
+
+// Global error handler
+app.use((err, req, res, next) => {
+  if (res.headersSent) {
+    return next(err);
+  }
+
+  if (err.type === 'entity.parse.failed') {
+    return res.status(400).json({
+      success: false,
+      message: 'Invalid JSON request body',
+    });
+  }
+
+  console.error('Unhandled Server Error:', err);
+  const statusCode = err.status || err.statusCode || 500;
+  return res.status(statusCode).json({
+    success: false,
+    message:
+      process.env.NODE_ENV === 'production' && statusCode === 500
+        ? 'Internal server error'
+        : err.message || 'Internal server error',
   });
 });
 
